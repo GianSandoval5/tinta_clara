@@ -1,0 +1,5 @@
+[
+  {"id":"demo-noche","name":"Noche de tinta","ink":"#25203B","paper":"#CAFF9D","goal":"aaa","large":false},
+  {"id":"demo-niebla","name":"Niebla en el pie de foto","ink":"#777777","paper":"#FFFFFF","goal":"aa","large":false},
+  {"id":"demo-lila","name":"Botón violeta","ink":"#FFFFFF","paper":"#5233B1","goal":"aa","large":false}
+]

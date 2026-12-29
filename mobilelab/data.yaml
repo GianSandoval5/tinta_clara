@@ -1,0 +1,6 @@
+schema_version: 1
+resources:
+  swatches:
+    path: /api/swatches
+    id: id
+    seed: seeds/swatches.json

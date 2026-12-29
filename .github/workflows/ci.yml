@@ -1,0 +1,45 @@
+name: Flutter CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - name: Check Dart formatting
+        run: |
+          sources=(lib test)
+          if [ -d tool ]; then sources+=(tool); fi
+          dart format --output=none --set-exit-if-changed "${sources[@]}"
+      - run: flutter analyze
+      - run: flutter test --coverage
+      - name: Report line coverage
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          lines = Path('coverage/lcov.info').read_text().splitlines()
+          counts = [int(line.split(',')[1]) for line in lines if line.startswith('DA:')]
+          hits, found = sum(n > 0 for n in counts), len(counts)
+          print(f'Line coverage {hits}/{found} ({100 * hits / found:.2f}%)')
+          PYTHON
+      - run: python3 scripts/run_mobilelab_checks.py .
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
