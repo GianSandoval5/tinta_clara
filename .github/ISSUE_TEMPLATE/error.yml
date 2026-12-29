@@ -1,0 +1,21 @@
+name: Error de contraste o persistencia
+description: Documenta un fallo con datos ficticios.
+title: "[Error] "
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos y valores de ejemplo
+      placeholder: Texto y fondo HEX, AA o AAA, tamaño y pantalla.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Resultado observado y esperado
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Versión de Flutter, dispositivo y MobileLab

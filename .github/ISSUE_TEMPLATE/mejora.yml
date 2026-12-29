@@ -1,0 +1,14 @@
+name: Mejora del taller
+description: Propón una mejora de uso o accesibilidad.
+title: "[Mejora] "
+body:
+  - type: textarea
+    id: case
+    attributes:
+      label: ¿Qué tarea buscas facilitar?
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Ejemplo y criterio de aceptación
